@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { seoOptions } from '../../scripts/vite-content-plugin.ts'
 import { affiliations, profile, skills } from './content-loader'
-import { headTags, pageHeadTags, personJsonLd, robotsTxt, sitemapXml, standalonePages } from './seo'
+import { headTags, pageHeadTags, personJsonLd, robotsTxt, sitemapXml, standalonePages, legalPages } from './seo'
 import { projects } from './content-loader'
 
 const content = { profile, skills }
@@ -74,6 +74,11 @@ describe('SEO metadata', () => {
     expect(seoOptions({ profile }, { VERCEL_ENV: 'preview' }).indexable).toBe(false)
     expect(seoOptions({ profile }, { VERCEL_ENV: 'production' }).indexable).toBe(true)
     expect(profile.seo.siteUrl).not.toMatch(/-git-|localhost/)
+  })
+
+  it('gives the privacy notice and terms their own paths and titles', () => {
+    const pages = legalPages({ privacy: { title: 'Privacy Notice', seoTitle: 'P', seoDescription: 'p' }, terms: { title: 'Terms of Use', seoTitle: 'T', seoDescription: 't' } } as Parameters<typeof legalPages>[0])
+    expect(pages.map((p) => [p.path, p.title])).toEqual([['/privacy', 'P'], ['/terms', 'T']])
   })
 
   it('gives each standalone page its own title, canonical URL and breadcrumb, and lists it in the sitemap', () => {

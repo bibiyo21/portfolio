@@ -1,0 +1,100 @@
+# Privacy notice and terms of use. These are drafts: no lawyer has reviewed them.
+# The privacy notice describes what the code does. If you change the contact form, analytics, hosting or any
+# provider, update the text and the "updated" date in the same change.
+privacy:
+  seoTitle: "Privacy Notice | Ibrahem Sotejo"
+  seoDescription: "What this portfolio collects, why, who processes it, how long it is kept and how to exercise your rights under the Philippine Data Privacy Act."
+  title: "Privacy Notice"
+  updated: "2026-12-24"
+  intro: "This notice explains what happens to personal information when you visit this website or contact me through it. It is written with reference to the Philippine Data Privacy Act of 2012 (Republic Act No. 10173)."
+  sections:
+    - heading: "Who is responsible"
+      paragraphs:
+        - "Ibrahem Sotejo, an individual based in the Philippines, runs this website and is accountable for the personal information described here. Email ibrahem.sotejo.dev@gmail.com with any privacy question or request."
+    - heading: "What is collected, and how"
+      items:
+        - "Contact form: the name, email address, subject and message you type."
+        - "Spam protection: your IP address, and the information Google reCAPTCHA collects about your browser and how you use the page. reCAPTCHA loads only when you open the contact form."
+        - "Analytics: Vercel Web Analytics records the time, page address, referring page, filtered address parameters, approximate location, operating system, browser and device type. It does not use third-party cookies."
+        - "Hosting: like any web host, Vercel receives your IP address and request details in order to deliver the pages."
+        - "Direct contact: if you email, call or message me, I receive what you send and the contact details you send it from."
+      closing:
+        - "Please do not send sensitive personal information, such as health or government ID details, through the form."
+    - heading: "Why it is used, and the lawful basis"
+      items:
+        - "To read and answer your inquiry: to take steps you ask for before a possible contract, and my legitimate interest in replying to people who contact me."
+        - "To stop spam and abuse: my legitimate interest in keeping the form and the site secure."
+        - "To understand which pages are visited: my legitimate interest in improving the site."
+      closing:
+        - "I do not sell your information, use it for advertising, or add you to a mailing list."
+    - heading: "Who processes it"
+      items:
+        - "Vercel: website hosting, the contact form function and analytics."
+        - "Resend: delivers your form message to my email."
+        - "My email provider: stores the inquiry and my replies."
+        - "Google: reCAPTCHA spam protection."
+        - "Upstash: counts form submissions by IP address to limit abuse."
+      closing:
+        - "These providers may process information outside the Philippines. I may also disclose information when the law requires it."
+      links:
+        - { label: "Vercel Web Analytics privacy", href: "https://vercel.com/docs/analytics/privacy-policy" }
+        - { label: "About reCAPTCHA data processing", href: "https://docs.cloud.google.com/recaptcha/docs/faq" }
+    - heading: "How long it is kept"
+      items:
+        - "Inquiries in my email: up to 12 months after my last reply, unless the conversation leads to work, in which case I keep what the work and the law require."
+        - "Submission limit counter: your IP address is held for about 10 minutes."
+        - "Analytics: Vercel discards the visitor session after 24 hours. Its documentation states no retention period for the recorded page views."
+        - "Providers' own logs, such as email delivery records, follow each provider's retention rules."
+    - heading: "Cookies and browser storage"
+      paragraphs:
+        - "This website sets no cookies of its own, and its analytics does not use third-party cookies."
+        - "Google reCAPTCHA sets a necessary cookie, _GRECAPTCHA, to assess the risk of a submission, and may use your browser's storage. It runs only when you open the contact form. If you prefer not to use it, email me directly instead."
+    - heading: "Your rights"
+      paragraphs:
+        - "Under the Data Privacy Act you have the right to:"
+      items:
+        - "be informed about how your personal information is processed;"
+        - "access it, and learn where it came from, who received it and why;"
+        - "have errors corrected;"
+        - "have it blocked, removed or destroyed where the law allows, for example when it is no longer needed;"
+        - "receive a copy in a commonly used electronic format;"
+        - "be compensated for damage caused by inaccurate or unlawfully used information;"
+        - "lodge a complaint with the National Privacy Commission."
+    - heading: "How to make a request"
+      paragraphs:
+        - "Email ibrahem.sotejo.dev@gmail.com and say what you want done. You can also ask me to stop using your information. I may need to confirm that you are the person concerned. Your lawful heirs may exercise these rights where the Act allows."
+      links:
+        - { label: "National Privacy Commission", href: "https://privacy.gov.ph/" }
+    - heading: "Changes to this notice"
+      paragraphs:
+        - "If this notice changes, the new version is published on this page with a new date."
+
+terms:
+  seoTitle: "Terms of Use | Ibrahem Sotejo"
+  seoDescription: "The terms for using this portfolio website: content ownership, third-party material, disclaimers and governing law."
+  title: "Terms of Use"
+  updated: "2026-12-24"
+  intro: "These terms apply when you use this website. If you do not agree with them, please do not use it."
+  sections:
+    - heading: "About this website"
+      paragraphs:
+        - "This is the personal portfolio of Ibrahem Sotejo. It describes experience, projects and services for information. Nothing on it is a binding offer, and sending an inquiry does not create a contract. Any engagement is agreed separately in writing."
+    - heading: "Ownership"
+      paragraphs:
+        - "Unless stated otherwise, the text, design and code are owned by Ibrahem Sotejo. All rights are reserved. Photographs belong to Ibrahem Sotejo or to the people who took them. You may view the site and share links to it. Ask before copying or reusing its content."
+    - heading: "Third-party material"
+      paragraphs:
+        - "Client and project names, logos, screenshots and other trademarks belong to their owners. They appear to describe work and interests, and do not imply that an owner endorses this website. Screenshots labelled as demo data show fictional records."
+        - "If you own something shown here and want it changed or removed, email ibrahem.sotejo.dev@gmail.com."
+    - heading: "Accuracy and liability"
+      paragraphs:
+        - "The site is provided as it is. I try to keep it accurate and available, but I do not guarantee either. To the extent the law allows, I am not liable for loss arising from using or relying on it."
+    - heading: "Links to other sites"
+      paragraphs:
+        - "Links to other websites are provided for convenience. Their content and privacy practices are their own."
+    - heading: "Acceptable use"
+      paragraphs:
+        - "Do not use the site or the contact form to send spam or unlawful content, or try to disrupt or gain unauthorised access to it."
+    - heading: "Governing law and changes"
+      paragraphs:
+        - "These terms are governed by the laws of the Republic of the Philippines. They may change, and the date above shows the current version."

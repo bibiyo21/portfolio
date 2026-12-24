@@ -6,7 +6,7 @@ import { pathToFileURL } from 'node:url'
 import { build } from 'vite'
 import { parseContent } from '../src/lib/content-parse.ts'
 import { contentSchemas, type ContentData, type ContentName } from '../src/lib/content-schemas.ts'
-import { headTags, pageHeadTags, standalonePages } from '../src/lib/seo.ts'
+import { headTags, legalPages, pageHeadTags, standalonePages } from '../src/lib/seo.ts'
 import { seoOptions } from './vite-content-plugin.ts'
 
 const root = resolve(import.meta.dirname, '..')
@@ -25,7 +25,7 @@ if (html.length < 1000) throw new Error('Prerender produced almost no HTML')
 writeFileSync(file, template.replace(marker, `<div id="root">${html}</div>`))
 console.log(`prerendered ${Math.round(html.length / 1024)} kB of HTML into dist/index.html`)
 
-// Standalone pages (case studies): the home page's head tags are swapped for the page's own, and the page is
+// Standalone pages (case studies, privacy, terms): the home page's head tags are swapped for the page's own, and the page is
 // written to dist/<path>/index.html, which Vercel serves at /<path> without any rewrite.
 const dir = resolve(root, 'src/content')
 const content = {} as Record<string, unknown>
@@ -34,7 +34,7 @@ const data = content as ContentData
 const opts = seoOptions(data)
 const homeHead = headTags(data, opts)
 if (!template.includes(homeHead)) throw new Error('Could not find the home page head tags to replace in dist/index.html')
-for (const p of standalonePages(data.projects)) {
+for (const p of [...standalonePages(data.projects), ...legalPages(data.legal)]) {
   const out = render(p.path)
   if (out.length < 1000) throw new Error(`Prerender of ${p.path} produced almost no HTML`)
   const target = resolve(root, 'dist' + p.path, 'index.html')

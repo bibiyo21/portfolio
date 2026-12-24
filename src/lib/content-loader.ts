@@ -16,3 +16,4 @@ export const affiliations = content.affiliations
 export const philosophy = content.philosophy
 export const cicd = content.cicd.cicd
 export const faq = content.faq
+export const legal = content.legal

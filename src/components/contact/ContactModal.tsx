@@ -9,6 +9,7 @@ import {
   type ContactInput,
 } from '../../lib/contact'
 import { getRecaptchaToken, getSiteKey, loadRecaptcha } from '../../lib/recaptcha'
+import { PRIVACY_PATH } from '../../lib/routes'
 import { Button } from '../ui/Button'
 import { Modal } from '../ui/Modal'
 
@@ -225,15 +226,11 @@ export function ContactModal() {
           ) : null}
 
           <p className="t-caption text-ink-mute" data-testid="recaptcha-notice">
-            This site is protected by reCAPTCHA and the Google{' '}
-            <a className="underline underline-offset-2" href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">
-              Privacy Policy<span className="sr-only"> (opens in a new tab)</span>
-            </a>{' '}
-            and{' '}
-            <a className="underline underline-offset-2" href="https://policies.google.com/terms" target="_blank" rel="noopener noreferrer">
-              Terms of Service<span className="sr-only"> (opens in a new tab)</span>
-            </a>{' '}
-            apply.
+            This site is protected by reCAPTCHA. I use what you send to reply to you; see the{' '}
+            <a className="underline underline-offset-2" href={PRIVACY_PATH} target="_blank" rel="noopener noreferrer">
+              Privacy Notice<span className="sr-only"> (opens in a new tab)</span>
+            </a>
+            .
           </p>
 
           <div className="flex flex-wrap items-center gap-3 pt-2">

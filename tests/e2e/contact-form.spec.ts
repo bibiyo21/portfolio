@@ -185,13 +185,12 @@ test.describe('reCAPTCHA', () => {
     })
   }
 
-  test("shows Google's required notice with working links, and hides the floating badge", async ({ page }) => {
+  test('shows the reCAPTCHA notice with a privacy link, and hides the floating badge', async ({ page }) => {
     await page.goto('/')
     await page.getByRole('button', { name: /Let.s Connect/ }).first().click()
     const notice = page.getByTestId('recaptcha-notice')
     await expect(notice).toContainText('This site is protected by reCAPTCHA')
-    await expect(notice.getByRole('link', { name: /Privacy Policy/ })).toHaveAttribute('href', 'https://policies.google.com/privacy')
-    await expect(notice.getByRole('link', { name: /Terms of Service/ })).toHaveAttribute('href', 'https://policies.google.com/terms')
+    await expect(notice.getByRole('link', { name: /Privacy Notice/ })).toHaveAttribute('href', '/privacy')
     const hidden = await page.evaluate(() => {
       const el = document.createElement('div')
       el.className = 'grecaptcha-badge'

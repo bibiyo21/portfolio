@@ -60,6 +60,7 @@ All content is in `src/content/`. No component edits are needed. Invalid YAML fa
 | `projects.yaml` | Featured work and case studies |
 | `philosophy.yaml` | Architecture diagram layers and principles |
 | `cicd.yaml` | The CI/CD showcase. `repositoryUrl` controls the workflow-file links |
+| `legal.yaml` | Privacy notice and terms of use |
 | `faq.yaml` | FAQ. `{email}`, `{phone}`, `{linkedin}`, `{github}`, `{whatsapp}` tokens are filled from `profile.yaml` |
 
 Push the change to GitHub and the pipeline redeploys the site.
@@ -174,7 +175,7 @@ Optional CLI checks, only after purchase and with the CLI linked to this project
 4. A reCAPTCHA v3 token is present, then verified with Google using the secret key: Google accepts it (this also rejects expired and already-used tokens), the `action` matches `contact_submit`, the `hostname` is on your allowlist, and the score is at least `RECAPTCHA_MIN_SCORE`.
 5. The email is sent through Resend with escaped HTML and a header-safe subject.
 
-The browser loads Google's script only when the form is opened, asks for a fresh single-use token on every submit, and never submits without one. The floating reCAPTCHA badge is hidden, and the form shows Google's required text notice with links to the Privacy Policy and Terms, which Google permits as the alternative. The secret key never reaches the browser.
+The browser loads Google's script only when the form is opened, asks for a fresh single-use token on every submit, and never submits without one. The floating reCAPTCHA badge is hidden, and the form shows the required text "This site is protected by reCAPTCHA." with a link to the privacy notice. The secret key never reaches the browser.
 
 The form reports success only when the API returns `{ "ok": true }`. Every failure, including a missing token, a rejected token, a low score, Google being unreachable, or missing configuration, ends with "your message was not sent" and a prefilled `mailto:` link. Rejections return a generic message. The server log records only a short reason code (such as `low_score`), never the message, the token or the secret.
 
@@ -321,3 +322,7 @@ tests/                      Playwright specs and fixtures
 .gitlab-ci.yml              GitLab CI/CD
 DESIGN.md                   Design system
 ```
+
+## Privacy, terms and licence
+
+The privacy notice (`/privacy`) and terms of use (`/terms`) are drafts in `src/content/legal.yaml`; no lawyer has reviewed them. Update the notice whenever data handling or a provider changes, and delete inquiries within the retention period it states. The repository is all rights reserved (see `LICENSE`).
