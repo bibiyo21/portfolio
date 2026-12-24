@@ -397,7 +397,30 @@ export type CicdContent = z.infer<typeof cicdSchema>['cicd']
 export type CicdPlatform = CicdContent['platforms'][number]
 export type CicdStage = CicdPlatform['stages'][number]
 
+const legalPage = z.object({
+  seoTitle: nonEmpty,
+  seoDescription: nonEmpty,
+  title: nonEmpty,
+  updated: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'Use YYYY-MM-DD'),
+  intro: nonEmpty,
+  sections: z
+    .array(
+      z.object({
+        heading: nonEmpty,
+        paragraphs: z.array(nonEmpty).default([]),
+        items: z.array(nonEmpty).default([]),
+        // Shown after the list.
+        closing: z.array(nonEmpty).default([]),
+        links: z.array(z.object({ label: nonEmpty, href: url })).default([]),
+      }),
+    )
+    .min(1),
+})
+
+export const legalSchema = z.object({ privacy: legalPage, terms: legalPage })
+
 export const contentSchemas = {
+  legal: legalSchema,
   profile: profileSchema,
   experience: experienceSchema,
   education: educationSchema,

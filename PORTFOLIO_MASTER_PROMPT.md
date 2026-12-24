@@ -525,7 +525,7 @@ A content update followed by a Git push should flow through the configured Verce
 Do not put credentials, private client details, or secrets in YAML.
 Suggested profile YAML
 name: Ibrahem Sotejo
-fullName: Ibrahem Aradanas Sotejo
+fullName: Ibrahem Sotejo
 title: Solutions Architect
 descriptors:
   - Full-Stack Developer
@@ -764,7 +764,7 @@ Use supplied résumé and previously provided career updates as the source of tr
 
 Known details:
 - Public name: Ibrahem Sotejo.
-- Résumé full name: Ibrahem Aradanas Sotejo.
+- Résumé full name: Ibrahem Sotejo.
 - Solutions Architect at Leaptel: June 2026–Present.
 - Senior Developer at Leaptel: December 2025–June 2026.
 - Solutions Architect at Solutions30 Group SA: March 2019–November 2025.

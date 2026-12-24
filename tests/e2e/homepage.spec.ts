@@ -41,11 +41,10 @@ test.describe('homepage', () => {
     await expect(page.getByTestId('availability')).toHaveText('Open to freelance web development projects')
   })
 
-  test('shows no placeholders, no résumé full name, no residential address and no invented numbers', async ({ page }) => {
+  test('shows no placeholders, no residential address and no invented numbers', async ({ page }) => {
     await page.goto('/')
     const text = await page.evaluate(() => document.body.innerText)
     expect(text).not.toMatch(/\[PLACEHOLDER\]|to be added|lorem ipsum|TBC|coming soon/i)
-    expect(text).not.toContain('Aradanas')
     expect(text).not.toMatch(/barangay|purok|street/i)
     expect(text).not.toMatch(/\b\d+\+? years\b/i)
     expect(text).not.toMatch(/\$\s?\d|\d+%|\d+ (users|clients|customers)/i)

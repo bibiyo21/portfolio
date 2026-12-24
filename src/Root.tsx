@@ -1,7 +1,8 @@
 import App from './App'
 import { CaseStudiesIndex } from './components/pages/CaseStudiesIndex'
 import { CaseStudyPage } from './components/pages/CaseStudyPage'
-import { projects } from './lib/content-loader'
+import { LegalPage } from './components/pages/LegalPage'
+import { legal, projects } from './lib/content-loader'
 import { parseRoute } from './lib/routes'
 
 /** Picks the page for a URL path. Browser and prerender both go through here so the markup always matches. */
@@ -12,5 +13,6 @@ export default function Root({ path }: { path: string }) {
     const project = projects.items.find((p) => p.caseStudy?.slug === route.slug)
     if (project) return <CaseStudyPage project={project} />
   }
+  if (route.kind === 'legal') return <LegalPage page={legal[route.page]} />
   return <App />
 }

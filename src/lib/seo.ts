@@ -279,3 +279,13 @@ export function standalonePages(projects: ContentData['projects']): PageSeo[] {
   )
   return [indexPage, ...studies]
 }
+
+/** The privacy notice and terms of use, in sitemap order. */
+export function legalPages(legal: ContentData['legal']): PageSeo[] {
+  return ([['/privacy', legal.privacy], ['/terms', legal.terms]] as const).map(([path, p]) => ({
+    path,
+    title: p.seoTitle,
+    description: p.seoDescription,
+    trail: [{ name: p.title, path }],
+  }))
+}

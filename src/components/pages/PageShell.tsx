@@ -2,6 +2,7 @@ import { useEffect, type ReactNode } from 'react'
 import { profile } from '../../lib/content-loader'
 import { CASE_STUDIES_PATH } from '../../lib/routes'
 import { Container } from '../layout/Container'
+import { LegalLinks } from '../layout/LegalLinks'
 import { Logo } from '../ui/Logo'
 
 // Read once when the module loads, like the home page footer.
@@ -60,9 +61,12 @@ export function PageShell({ title, description, children }: { title: string; des
               © {year} {profile.name} · {profile.location}
             </p>
           </div>
-          <a href="/" className="link-draw inline-flex min-h-11 items-center text-sm text-on-dark-soft hover:text-peach">
-            Back to the portfolio
-          </a>
+          <div className="flex flex-wrap items-center gap-x-6">
+            <LegalLinks />
+            <a href="/" className="link-draw inline-flex min-h-11 items-center text-sm text-on-dark-soft hover:text-peach">
+              Back to the portfolio
+            </a>
+          </div>
         </Container>
       </footer>
     </>

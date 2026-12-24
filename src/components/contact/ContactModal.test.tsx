@@ -176,14 +176,14 @@ describe('ContactModal', () => {
     expect(screen.queryByText('Inquiry sent.')).not.toBeInTheDocument()
   })
 
-  it("shows Google's required notice with working policy links in place of the badge", async () => {
+  it('shows the reCAPTCHA notice with a link to the privacy notice in place of the badge', async () => {
     const user = userEvent.setup()
     renderWithApp(<Opener />)
     await user.click(screen.getByRole('button', { name: 'Open contact' }))
     const notice = await screen.findByTestId('recaptcha-notice')
-    expect(notice).toHaveTextContent('This site is protected by reCAPTCHA')
-    expect(within(notice).getByRole('link', { name: /Privacy Policy/ })).toHaveAttribute('href', 'https://policies.google.com/privacy')
-    expect(within(notice).getByRole('link', { name: /Terms of Service/ })).toHaveAttribute('href', 'https://policies.google.com/terms')
+    expect(notice).toHaveTextContent('This site is protected by reCAPTCHA.')
+    expect(within(notice).getByRole('link', { name: /Privacy Notice/ })).toHaveAttribute('href', '/privacy')
+    expect(within(notice).getAllByRole('link')).toHaveLength(1)
   })
 
   it('does not load the Google script until the form is opened', async () => {
